@@ -16,7 +16,7 @@ body.wadm-on [data-wii]{outline:3px dashed #FFD23F;outline-offset:-3px;cursor:po
 <input type="file" accept="image/*" id="wadmFile" hidden>
 <script>
 (()=>{const API='__API__',$=i=>document.getElementById(i);
-const TSEL='section h1,section h2,section h3,section h4,section p,section li,section .eb,section small,section strong,section b,section span.t,section span.d';
+const TSEL='section h1,section h2,section h3,section h4,section p,section li,section .eb,section small,section strong,section b,section span.t,section span.d,section summary,section td,section th,section dt,section dd,section label';
 const tEls=()=>[...document.querySelectorAll(TSEL)].filter(e=>!e.closest('form,button,.wadm-m,.wadm-bar,a.btn')&&!e.querySelector('input,select,button,img,iframe,video')&&e.textContent.trim()&&!e.parentElement.closest('[data-wti-skip]')&&!tEls_inner(e));
 function tEls_inner(e){let p=e.parentElement;while(p&&p.tagName!=='SECTION'){if(p.matches&&p.matches(TSEL)&&!p.querySelector('input,select,button,img,iframe,video'))return true;p=p.parentElement}return false}
 const iEls=()=>[...document.querySelectorAll('section img')].filter(e=>!/qr\.svg/.test(e.getAttribute('src')||''));

@@ -602,6 +602,7 @@ footer b{color:#fff}
     대표 신혜민 · 원장 Weston Bouchard<br>
     <a href="https://www.instagram.com/weston_english_academy/" target="_blank" rel="noopener" style="color:#fff">📷 인스타그램 @weston_english_academy</a> · <a href="https://youtube.com/@weston_english_academy" target="_blank" rel="noopener" style="color:#fff">▶ 유튜브</a>
     <div class="made"><a href="https://chalkakhome.com/?from=weston" target="_blank" rel="noopener" onclick="window.goatcounter&&goatcounter.count&&goatcounter.count({path:'weston-maker',title:'weston-maker',event:true})"><span>이 홈페이지는 <b>찰칵홈</b>이 만들었어요</span><span class="mk-go">우리 학원도 만들기 →</span></a></div>
+    <a href="#" id="wadmOpen" class="wadm-link">관리자</a>
   </div>
 </footer>
 
@@ -640,5 +641,64 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 document.addEventListener('submit',function(){if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'weston-form',title:'weston-form',event:true})},true);
 })();
 </script>
+<style>
+.wadm-link{display:inline-block;margin-top:10px;font-size:12px;color:rgba(255,255,255,.45);text-decoration:none}
+.wadm-m{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px}
+.wadm-m>div{background:#fff;color:#222;border-radius:16px;padding:22px;width:100%;max-width:340px;text-align:center;font-size:15px}
+.wadm-m input{width:100%;font-size:18px;padding:12px;border:1px solid #ddd;border-radius:10px;margin:12px 0 8px;text-align:center;letter-spacing:4px}
+.wadm-m button{width:100%;padding:12px;border:0;border-radius:10px;font-size:16px;font-weight:700;margin-top:6px;cursor:pointer}
+.wadm-go{background:#1f3b73;color:#fff}.wadm-x{background:#f1f1f1;color:#555}
+.wadm-bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9998;background:#1f3b73;color:#fff;border-radius:999px;padding:8px 10px 8px 16px;display:flex;gap:8px;align-items:center;box-shadow:0 6px 20px rgba(0,0,0,.25);font-size:14px;white-space:nowrap}
+.wadm-bar button{border:0;border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;cursor:pointer}
+.wadm-save{background:#FFD23F;color:#222}.wadm-off{background:rgba(255,255,255,.15);color:#fff}
+body.wadm-on [data-wti]{outline:1.5px dashed rgba(31,59,115,.45);outline-offset:2px;border-radius:4px;cursor:text}
+body.wadm-on [data-wii]{outline:3px dashed #FFD23F;outline-offset:-3px;cursor:pointer}
+.wadm-tip{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:9998;background:#fff;color:#333;border-radius:12px;padding:10px 14px;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.15);max-width:92vw;text-align:center}
+.wadm-ok{position:fixed;top:40%;left:50%;transform:translate(-50%,-50%);z-index:10000;background:#fff;border-radius:14px;padding:18px 22px;font-size:16px;font-weight:700;box-shadow:0 8px 30px rgba(0,0,0,.25);text-align:center}
+</style>
+<input type="file" accept="image/*" id="wadmFile" hidden>
+<script>
+(()=>{const API='https://script.google.com/macros/s/AKfycbzUxFkpvc6r5QkC720zWIuVXTRbbSjzPlzWF7kKKWKt0fCXMoVfnEYqrTe9k7G8TbFU/exec',$=i=>document.getElementById(i);
+const TSEL='section h1,section h2,section h3,section h4,section p,section li,section .eb,section small,section strong,section b,section span.t,section span.d,section summary,section td,section th,section dt,section dd,section label';
+const tEls=()=>[...document.querySelectorAll(TSEL)].filter(e=>!e.closest('form,button,.wadm-m,.wadm-bar,a.btn')&&!e.querySelector('input,select,button,img,iframe,video')&&e.textContent.trim()&&!e.parentElement.closest('[data-wti-skip]')&&!tEls_inner(e));
+function tEls_inner(e){let p=e.parentElement;while(p&&p.tagName!=='SECTION'){if(p.matches&&p.matches(TSEL)&&!p.querySelector('input,select,button,img,iframe,video'))return true;p=p.parentElement}return false}
+const iEls=()=>[...document.querySelectorAll('section img')].filter(e=>!/qr\.svg/.test(e.getAttribute('src')||''));
+const key=e=>(e.textContent||'').replace(/\s+/g,'').slice(0,40);
+let E={t:{},tk:{},i:{},ik:{}},ed=null,pick=null,PIN='';
+function stamp(){tEls().forEach(e=>{if(e.dataset.wok===undefined)e.dataset.wok=key(e)});iEls().forEach(e=>{if(e.dataset.wok===undefined)e.dataset.wok=e.getAttribute('src')||''})}
+function find(i,km,arr){const k=km&&km[i];if(k==null)return arr[i];if(arr[i]&&arr[i].dataset.wok===k)return arr[i];return arr.find(e=>e.dataset.wok===k)||null}
+function apply(x){stamp();if(!x)return;E=Object.assign({t:{},tk:{},i:{},ik:{}},x);const T=tEls(),I=iEls();
+ Object.entries(E.t).forEach(([i,h])=>{const el=find(i,E.tk,T);if(el)el.innerHTML=h});
+ Object.entries(E.i).forEach(([i,s])=>{const el=find(i,E.ik,I);if(el){el.src=s;el.removeAttribute('srcset')}})}
+fetch(API,{cache:'no-store'}).then(r=>r.json()).then(d=>{if(d&&d.edits)apply(d.edits)}).catch(()=>stamp());
+function modal(h){const m=document.createElement('div');m.className='wadm-m';m.innerHTML='<div>'+h+'</div>';document.body.appendChild(m);m.addEventListener('click',e=>{if(e.target===m||e.target.classList.contains('wadm-x'))m.remove()});return m}
+function msg(t,ms){const o=document.createElement('div');o.className='wadm-ok';o.textContent=t;document.body.appendChild(o);setTimeout(()=>o.remove(),ms||2200)}
+async function post(o){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)});return r.json()}
+function login(){const m=modal('<b style="font-size:18px">🔑 원장님 관리자</b><p style="font-size:14px;color:#666;margin-top:6px">글자와 사진을 홈페이지에서 바로 고칠 수 있어요.</p><input type="password" inputmode="numeric" id="wadmPin" placeholder="관리자 번호"><div id="wadmErr" style="color:#c33;font-size:13px;min-height:18px"></div><button class="wadm-go" id="wadmIn">들어가기</button><button class="wadm-x">닫기</button>');
+ const go=async()=>{const p=$('wadmPin').value.trim();$('wadmIn').textContent='확인 중…';try{const r=await post({op:'check',pin:p});if(!r.ok){$('wadmErr').textContent='번호가 맞지 않아요';$('wadmIn').textContent='들어가기';return}}catch(e){$('wadmErr').textContent='연결이 잠깐 안 돼요. 다시 눌러 주세요';$('wadmIn').textContent='들어가기';return}PIN=p;try{sessionStorage.setItem('wadm',p)}catch(e){}m.remove();on()};
+ $('wadmIn').onclick=go;$('wadmPin').onkeydown=e=>{if(e.key==='Enter')go()};setTimeout(()=>$('wadmPin').focus(),50)}
+function on(){stamp();document.body.classList.add('wadm-on');ed=JSON.parse(JSON.stringify(E));
+ tEls().forEach((e,i)=>{e.contentEditable='true';e.dataset.wti=i});iEls().forEach((e,i)=>e.dataset.wii=i);
+ const t=document.createElement('div');t.className='wadm-tip';t.innerHTML='✏️ 글자는 눌러서 바로 고치고, <b>노란 테두리 사진</b>은 눌러서 바꾸세요';document.body.appendChild(t);setTimeout(()=>t.remove(),6000);
+ const b=document.createElement('div');b.className='wadm-bar';b.innerHTML='<span>✏️ 고치는 중</span><button class="wadm-save" id="wadmSave">💾 저장</button><button class="wadm-off" id="wadmOff">나가기</button>';document.body.appendChild(b)}
+function shrink(f,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.82))};im.src=r.result};r.readAsDataURL(f)}
+async function save(){const bt=$('wadmSave');bt.textContent='저장 중…';bt.disabled=true;
+ const T=tEls(),I=iEls();ed.tk={};ed.ik={};Object.keys(ed.t).forEach(k=>{if(T[k])ed.tk[k]=T[k].dataset.wok});Object.keys(ed.i).forEach(k=>{if(I[k])ed.ik[k]=I[k].dataset.wok});
+ for(let n=0;n<3;n++){try{const r=await post({pin:PIN,edits:ed});if(r.ok){E=r.edits||ed;ed=JSON.parse(JSON.stringify(E));bt.textContent='💾 저장';bt.disabled=false;msg('✅ 저장됐어요 · 손님 화면에도 바로 바뀌었어요',2600);return}if(r.err==='pin'){alert('관리자 번호가 바뀌었어요. 다시 들어와 주세요');location.reload();return}}catch(e){}await new Promise(s=>setTimeout(s,1500))}
+ bt.textContent='💾 저장';bt.disabled=false;alert('저장이 안 됐어요. 고친 내용은 그대로 있으니 잠시 뒤 저장을 한 번 더 눌러 주세요')}
+document.addEventListener('input',e=>{const el=e.target.closest('[data-wti]');if(el&&ed)ed.t[el.dataset.wti]=el.innerHTML});
+document.addEventListener('click',e=>{
+ if(e.target.id==='wadmOpen'){e.preventDefault();let p;try{p=sessionStorage.getItem('wadm')}catch(x){}if(p){PIN=p;on()}else login();return}
+ if(!document.body.classList.contains('wadm-on'))return;
+ if(e.target.id==='wadmSave'){e.preventDefault();save();return}
+ if(e.target.id==='wadmOff'){if(confirm('나갈까요? 저장 안 한 내용은 사라져요'))location.reload();return}
+ const im=e.target.closest('[data-wii]');if(im){e.preventDefault();pick=im;$('wadmFile').click();return}
+ if(e.target.closest('a')&&e.target.closest('[data-wti],[contenteditable]'))e.preventDefault()},true);
+window.addEventListener('beforeunload',e=>{if(document.body.classList.contains('wadm-on')&&ed&&JSON.stringify(ed)!==JSON.stringify(E)){e.preventDefault();e.returnValue=''}});
+$('wadmFile').onchange=e=>{const f=e.target.files[0];if(!f||!pick)return;shrink(f,u=>{pick.src=u;pick.removeAttribute('srcset');ed.i[pick.dataset.wii]=u});e.target.value=''};
+if(/[?&]edit=1/.test(location.search))setTimeout(()=>{const a=$('wadmOpen');a&&a.click()},400);
+})();
+</script>
+
 </body>
 </html>
