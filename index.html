@@ -632,5 +632,12 @@ document.getElementById('share').addEventListener('click',async()=>{
   try{if(navigator.share){await navigator.share(d)}else{await navigator.clipboard.writeText(d.url);toast('주소를 복사했어요')}}catch(e){}
 });
 </script>
+<script>
+window.goatcounter={path:function(p){return '/weston'+p}};
+(function(){var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://chalkakhome.goatcounter.com/count';document.head.appendChild(s);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="tel:"],a[href*="instagram.com"],a[href*="youtu"]');if(!a||!window.goatcounter||!window.goatcounter.count)return;var k=a.href.indexOf('tel:')==0?'weston-call':(a.href.indexOf('instagram')>-1?'weston-insta':'weston-youtube');window.goatcounter.count({path:k,title:k,event:true})});
+document.addEventListener('submit',function(){if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'weston-form',title:'weston-form',event:true})},true);
+})();
+</script>
 </body>
 </html>
