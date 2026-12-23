@@ -615,7 +615,7 @@ footer b{color:#fff}
 
 <script>
 const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)};
-const TEST=new URLSearchParams(location.search).has('test');const SMS_TO=TEST?'01082398837':'01088821707';
+const TEST=new URLSearchParams(location.search).has('test');const SMS_TO='01088821707';
 if(TEST){const b=document.createElement('div');b.textContent='🧪 테스트 모드 · 신청 문자가 찰칵홈(민성님) 폰으로 가요';b.style.cssText='position:fixed;top:0;left:0;right:0;z-index:99;background:#E3B649;color:#2E2A22;text-align:center;font-weight:700;padding:8px;font-size:14px';document.body.appendChild(b)}
 document.getElementById('f').addEventListener('submit',e=>{
   e.preventDefault();
